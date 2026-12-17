@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mohsin Raza</title>
+<meta name="description" content="Portfolio of Mohsin Raza, a computer science and IT student focused on cybersecurity and web development.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css?v=21">
+</head>
+<body>
+<a class="skip" href="#about">Skip to content</a>
+<header id="bar">
+  <a class="who" href="#top" id="who">Mohsin Raza</a>
+  <nav aria-label="Sections"><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#labs">Labs</a><a href="#hobbies">Interests</a><a href="#contact">Contact</a></nav>
+</header>
+
+<div class="hero" id="top">
+  <canvas id="globe" aria-hidden="true"></canvas>
+  <div class="portrait"><img id="photo" src="photo.jpg" alt="Portrait of Mohsin Raza" width="686" height="736"></div>
+  <div class="copy">
+    <p class="status" id="status"></p>
+    <h1 id="name">Mohsin Raza</h1>
+    <p class="role" id="role"></p>
+    <p class="intro" id="intro"></p>
+    <p class="actions"><a class="btn" href="#projects">View projects</a><a class="btn line" id="resume" hidden>Download résumé</a><a class="btn line" href="#contact">Contact me</a><span class="icons" id="heroSocial"></span></p>
+  </div>
+</div>
+
+<main>
+  <section id="about" class="about">
+    <div><h2>About me</h2><div id="aboutText"></div></div>
+    <div><h3 class="sub">Education</h3><div id="edu"></div></div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills and tools</h2>
+    <div id="skillList"></div>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <p class="lead">Things I have built across security, machine learning and the web.</p>
+    <div id="projectList"></div>
+  </section>
+
+  <section id="labs">
+    <h2>Security labs</h2>
+    <p class="lead">Three small tools you can use right here. Everything runs in your browser and nothing is sent anywhere.</p>
+    <div class="labs">
+      <div class="tabs" role="group" aria-label="Choose a lab">
+        <button type="button" id="t1" aria-pressed="true"><b>Header checker</b><span>Find missing protections in a site's response</span></button>
+        <button type="button" id="t2" aria-pressed="false"><b>Script injection</b><span>See why user input must be escaped</span></button>
+        <button type="button" id="t3" aria-pressed="false"><b>Password audit</b><span>Estimate how long a password would last</span></button>
+      </div>
+      <div class="tool" id="p1">
+        <div><label for="hd">Response headers</label>
+        <textarea id="hd" rows="9" spellcheck="false">HTTP/2 200
+server: nginx/1.18.0
+content-type: text/html; charset=utf-8
+strict-transport-security: max-age=31536000
+x-content-type-options: nosniff
+x-frame-options: DENY</textarea></div>
+        <div><p class="result" id="hdSum" aria-live="polite"></p><ul class="checks" id="hdOut"></ul></div>
+      </div>
+      <div class="tool" id="p2" hidden>
+        <div><label for="xs">Comment typed by a visitor</label>
+        <textarea id="xs" rows="4" spellcheck="false">Nice post! &lt;img src=x onerror="stealCookies()"&gt;</textarea>
+        <p class="note">The text is only inspected. It is never run.</p></div>
+        <div><p class="result" id="xsSum" aria-live="polite"></p><h4>If the site inserts it as it is</h4><p id="xsRaw"></p><h4>If the site escapes it first</h4><code id="xsSafe"></code></div>
+      </div>
+      <div class="tool" id="p3" hidden>
+        <div><label for="pw">Made-up password</label>
+        <input id="pw" value="sunshine2024" autocomplete="off" spellcheck="false" autocapitalize="off">
+        <p class="note">Don't type a real one, here or on any site that asks to test it.</p></div>
+        <div><p class="result" id="pwOut" aria-live="polite"></p><div class="meter" aria-hidden="true"><i id="pwBar"></i></div><p id="pwTip"></p><p class="note">Rough estimate at 10 billion guesses a second.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="hobbies">
+    <h2>Outside of work</h2>
+    <div id="hobbyList" class="hobbies"></div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div><h2>Let's work together</h2>
+  <p class="lead">I'm looking for a team where I can learn quickly and be useful.</p>
+  <p class="mail"><a id="mail"></a><button id="copy" class="btn" type="button">Copy email</button></p></div>
+  <p class="end"><span id="foot"></span><span id="social"></span></p>
+</footer>
+<script src="content.js?v=21"></script>
+<script src="script.js?v=21"></script>
+</body>
+</html>
